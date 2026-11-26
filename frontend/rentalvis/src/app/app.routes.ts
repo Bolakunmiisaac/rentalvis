@@ -18,5 +18,11 @@ export const routes: Routes = [
             import('./features/auth/login/login')
                 .then(m => m.Login)
     },
+    {
+        path: 'dashboard',
+        loadComponent: () =>
+            import('./features/dashboard/dashboard')
+                .then(m => m.Dashboard)
+    }
 
 ];
