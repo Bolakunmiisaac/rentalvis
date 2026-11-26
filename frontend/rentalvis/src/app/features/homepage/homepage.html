@@ -1,1 +1,365 @@
-<p>homepage works!</p>
+<div class="min-h-screen bg-white text-[#243746]">
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-50 bg-white border-b border-slate-100">
+    <nav class="max-w-7xl mx-auto px-5 md:px-8 h-20 flex items-center justify-between">
+      <a routerLink="/" class="text-2xl font-bold text-[#60C1E5]">
+        RentalVis<span class="text-[#243746]">.</span>
+      </a>
+
+      <div class="hidden lg:flex items-center gap-8 text-sm font-medium text-slate-600">
+        <a routerLink="/" class="text-[#259fc9]">Home</a>
+        <a href="#properties" class="hover:text-[#259fc9]">Explore Properties</a>
+        <a href="#about" class="hover:text-[#259fc9]">About Us</a>
+        <a href="#contact" class="hover:text-[#259fc9]">Contact</a>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a routerLink="/login" class="hidden sm:block text-sm font-semibold hover:text-[#259fc9]">
+          Login
+        </a>
+
+        <a
+          routerLink="/signup"
+          class="bg-[#60C1E5] hover:bg-[#48afd5] text-white px-5 py-3 rounded-xl text-sm font-semibold transition"
+        >
+          Get Started
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="bg-[#f4faff]">
+    <div class="max-w-7xl mx-auto px-5 md:px-8 py-16 md:py-24">
+      <div class="max-w-3xl mx-auto text-center">
+        <span
+          class="inline-block bg-[#60C1E5]/15 text-[#268db4] px-4 py-2 rounded-full text-xs font-bold mb-6"
+        >
+          YOUR PROPERTY, YOUR WAY
+        </span>
+
+        <h1 class="text-4xl md:text-6xl font-bold leading-tight tracking-tight">
+          Find a Place You'll
+          <span class="text-[#60C1E5]">Love to Call Home.</span>
+        </h1>
+
+        <p class="text-slate-500 text-base md:text-lg leading-relaxed mt-6 max-w-2xl mx-auto">
+          Discover properties, connect with property owners and find spaces that match your
+          lifestyle. Everything real estate, all in one place.
+        </p>
+      </div>
+
+      <!-- SEARCH BOX -->
+      <div
+        class="max-w-5xl mx-auto mt-12 bg-white rounded-2xl shadow-xl shadow-slate-200/60 p-5 md:p-7"
+      >
+        <div class="flex flex-col md:flex-row gap-4">
+          <div class="flex-1">
+            <label class="block text-sm font-semibold mb-2"> Search Location or Property </label>
+
+            <input
+              type="text"
+              [(ngModel)]="searchTerm"
+              placeholder="Enter a location or property name"
+              class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 outline-none focus:border-[#60C1E5]"
+            />
+          </div>
+
+          <div class="md:w-56">
+            <label class="block text-sm font-semibold mb-2"> Property Type </label>
+
+            <select
+              [(ngModel)]="selectedType"
+              class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 outline-none focus:border-[#60C1E5]"
+            >
+              <option value="">All Property Types</option>
+
+              @for (type of propertyTypes; track type) {
+                <option [value]="type">{{ type }}</option>
+              }
+            </select>
+          </div>
+
+          <div class="flex items-end">
+            <button
+              (click)="resetFilters()"
+              class="w-full md:w-auto bg-[#60C1E5] hover:bg-[#48afd5] text-white px-7 py-3 rounded-xl font-semibold transition"
+            >
+              Reset
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-6 mt-8 text-sm text-slate-500">
+        <span>✓ Discover properties</span>
+        <span>✓ Connect with owners</span>
+        <span>✓ Manage your rentals</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROPERTY LISTINGS -->
+  <section id="properties" class="max-w-7xl mx-auto px-5 md:px-8 py-20">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-10">
+      <div>
+        <p class="text-[#259fc9] font-semibold text-sm mb-2">EXPLORE PROPERTIES</p>
+
+        <h2 class="text-3xl md:text-4xl font-bold">Find Your Perfect Space</h2>
+
+        <p class="text-slate-500 mt-3">Explore available properties and discover your next home.</p>
+      </div>
+
+      <p class="text-sm text-slate-500">{{ filteredProperties.length }} properties found</p>
+    </div>
+
+    <!-- FILTERS -->
+    <div class="bg-slate-50 rounded-2xl p-5 mb-8">
+      <div class="flex flex-col md:flex-row gap-4">
+        <div class="flex-1">
+          <label class="block text-xs font-semibold text-slate-500 mb-2"> LOCATION </label>
+
+          <select
+            [(ngModel)]="selectedLocation"
+            class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 outline-none focus:border-[#60C1E5]"
+          >
+            <option value="">All Locations</option>
+
+            @for (location of locations; track location) {
+              <option [value]="location">{{ location }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="flex-1">
+          <label class="block text-xs font-semibold text-slate-500 mb-2">
+            MAXIMUM ANNUAL RENT (₦)
+          </label>
+
+          <input
+            type="number"
+            [(ngModel)]="maxPrice"
+            placeholder="e.g. 5000000"
+            class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 outline-none focus:border-[#60C1E5]"
+          />
+        </div>
+
+        <div class="flex-1">
+          <label class="block text-xs font-semibold text-slate-500 mb-2"> MINIMUM BEDROOMS </label>
+
+          <select
+            [(ngModel)]="selectedBedrooms"
+            class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 outline-none focus:border-[#60C1E5]"
+          >
+            <option value="">Any</option>
+            <option value="1">1+ Bedrooms</option>
+            <option value="2">2+ Bedrooms</option>
+            <option value="3">3+ Bedrooms</option>
+            <option value="4">4+ Bedrooms</option>
+            <option value="5">5+ Bedrooms</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROPERTY GRID -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+      @for (property of filteredProperties; track property.id) {
+        <article
+          class="bg-white rounded-2xl border border-slate-200 overflow-hidden hover:shadow-xl hover:-translate-y-1 transition duration-300"
+        >
+          <div class="relative h-56 overflow-hidden">
+            <img
+              [src]="property.image"
+              [alt]="property.name"
+              class="w-full h-full object-cover hover:scale-105 transition duration-500"
+            />
+
+            <span
+              class="absolute top-4 left-4 bg-white text-[#243746] text-xs font-bold px-3 py-2 rounded-full"
+            >
+              {{ property.category }}
+            </span>
+          </div>
+
+          <div class="p-5">
+            <p class="text-xs text-[#259fc9] font-semibold">
+              {{ property.type }}
+            </p>
+
+            <h3 class="font-bold text-lg mt-2">
+              {{ property.name }}
+            </h3>
+
+            <p class="text-sm text-slate-500 mt-2">⌖ {{ property.location }}</p>
+
+            <div class="flex items-center gap-4 text-xs text-slate-500 mt-5">
+              <span>🛏 {{ property.bedrooms }} Beds</span>
+              <span>🛁 {{ property.bathrooms }} Baths</span>
+            </div>
+
+            <div
+              class="border-t border-slate-100 mt-5 pt-4 flex items-center justify-between gap-2"
+            >
+              <div>
+                <p class="text-xs text-slate-400">Annual Rent</p>
+
+                <p class="font-bold text-lg">₦{{ property.price | number }}</p>
+              </div>
+
+              <a
+                routerLink="/login"
+                class="text-sm font-semibold text-[#259fc9] hover:underline whitespace-nowrap"
+              >
+                View Details →
+              </a>
+            </div>
+          </div>
+        </article>
+      } @empty {
+        <div class="col-span-full text-center py-16 bg-slate-50 rounded-2xl">
+          <h3 class="text-xl font-bold">No properties found</h3>
+
+          <p class="text-slate-500 mt-2">Try adjusting your search or filters.</p>
+
+          <button (click)="resetFilters()" class="mt-5 text-[#259fc9] font-semibold">
+            Clear Filters
+          </button>
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- ABOUT RENTALVIS -->
+  <section id="about" class="bg-[#f4faff] py-20">
+    <div class="max-w-7xl mx-auto px-5 md:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <p class="text-[#259fc9] font-semibold text-sm">WHY RENTALVIS?</p>
+
+        <h2 class="text-3xl md:text-4xl font-bold mt-3">Real Estate Made Simpler</h2>
+
+        <p class="text-slate-500 mt-4">
+          Whether you're looking for a home or managing properties, RentalVis brings the experience
+          together in one platform.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+        <div class="bg-white rounded-2xl p-8">
+          <div
+            class="w-12 h-12 rounded-xl bg-[#60C1E5]/15 flex items-center justify-center text-2xl"
+          >
+            ⌂
+          </div>
+
+          <h3 class="font-bold text-xl mt-6">Discover Properties</h3>
+
+          <p class="text-sm text-slate-500 leading-relaxed mt-3">
+            Browse properties, compare options and find spaces that suit your needs.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-8">
+          <div
+            class="w-12 h-12 rounded-xl bg-[#60C1E5]/15 flex items-center justify-center text-2xl"
+          >
+            ♙
+          </div>
+
+          <h3 class="font-bold text-xl mt-6">Connect with People</h3>
+
+          <p class="text-sm text-slate-500 leading-relaxed mt-3">
+            Connect property seekers with owners, agents and other real estate professionals.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-8">
+          <div
+            class="w-12 h-12 rounded-xl bg-[#60C1E5]/15 flex items-center justify-center text-2xl"
+          >
+            ▦
+          </div>
+
+          <h3 class="font-bold text-xl mt-6">Manage Properties</h3>
+
+          <p class="text-sm text-slate-500 leading-relaxed mt-3">
+            Organise property listings and simplify property management activities.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROPERTY OWNER CTA -->
+  <section class="py-20 px-5 md:px-8">
+    <div
+      class="max-w-7xl mx-auto bg-[#243746] rounded-3xl px-7 py-14 md:p-16 flex flex-col md:flex-row items-center justify-between gap-8"
+    >
+      <div class="max-w-2xl">
+        <p class="text-[#60C1E5] font-semibold text-sm">FOR PROPERTY OWNERS</p>
+
+        <h2 class="text-white text-3xl md:text-4xl font-bold mt-4">Have a Property to List?</h2>
+
+        <p class="text-slate-300 mt-4 leading-relaxed">
+          Reach more potential tenants and manage your property listings with RentalVis.
+        </p>
+      </div>
+
+      <a
+        routerLink="/signup"
+        class="bg-[#60C1E5] hover:bg-[#48afd5] text-white font-semibold px-7 py-4 rounded-xl whitespace-nowrap transition"
+      >
+        List Your Property →
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contact" class="bg-[#172936] text-white pt-14 pb-8">
+    <div class="max-w-7xl mx-auto px-5 md:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12">
+        <div>
+          <h2 class="text-2xl font-bold text-[#60C1E5]">
+            RentalVis<span class="text-white">.</span>
+          </h2>
+
+          <p class="text-slate-400 text-sm leading-relaxed mt-4">
+            Bringing property seekers, owners and real estate professionals together.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-bold mb-5">Quick Links</h3>
+
+          <div class="space-y-3 text-sm text-slate-400">
+            <p><a routerLink="/" class="hover:text-white">Home</a></p>
+            <p><a href="#properties" class="hover:text-white">Properties</a></p>
+            <p><a href="#about" class="hover:text-white">About Us</a></p>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="font-bold mb-5">Account</h3>
+
+          <div class="space-y-3 text-sm text-slate-400">
+            <p><a routerLink="/login" class="hover:text-white">Login</a></p>
+            <p><a routerLink="/signup" class="hover:text-white">Create Account</a></p>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="font-bold mb-5">Contact</h3>
+
+          <div class="space-y-3 text-sm text-slate-400">
+            <p>Get in touch with the RentalVis team.</p>
+            <p>Contact information coming soon.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-t border-slate-700 pt-7 text-center text-xs text-slate-400">
+        © 2026 RentalVis. All rights reserved.
+      </div>
+    </div>
+  </footer>
+</div>
